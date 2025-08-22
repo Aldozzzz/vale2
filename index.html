@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cartita 💌</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', cursive, sans-serif;
+        background: linear-gradient(to bottom right, #e0f7ff, #cce7ff, #f0faff);
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    /* Fondo animado */
+    .floating {
+        position: absolute;
+        bottom: -50px;
+        opacity: 0.7;
+        animation: floatUp 12s linear infinite;
+        z-index: 1;
+    }
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(1); opacity: 0.6; }
+        50% { opacity: 1; }
+        100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+    }
+
+    .letter {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: 0 0 30px rgba(0, 80, 255, 0.25);
+        width: 92%;
+        max-width: 500px;
+        text-align: center;
+        font-size: 1.1em;
+        line-height: 1.6;
+        position: relative;
+        z-index: 10;
+        animation: fadeIn 1s ease;
+    }
+    @keyframes fadeIn {
+        from { transform: scale(0.9); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    .letter h1 {
+        color: #004c99;
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 1.6em;
+    }
+
+    #text {
+        min-height: 180px;
+        padding: 10px;
+    }
+
+    .effect {
+        position: absolute;
+        font-size: 22px;
+        pointer-events: none;
+        animation: explode 900ms ease-out forwards;
+        z-index: 20;
+    }
+    @keyframes explode {
+        0% { transform: translate(0, 0) scale(1); opacity: 1; }
+        100% { transform: var(--translate) scale(1.5); opacity: 0; }
+    }
+
+    #startBtn {
+        display: block;
+        margin: 20px auto 0;
+        padding: 12px 25px;
+        background: linear-gradient(45deg, #0066cc, #004c99);
+        color: white;
+        border: none;
+        border-radius: 30px;
+        font-size: 1.1em;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    #startBtn:hover {
+        transform: scale(1.07);
+        background: linear-gradient(45deg, #004c99, #002b66);
+    }
+</style>
+</head>
+<body>
+
+<div class="letter">
+    <h1>💌 Para Valeria 💌</h1>
+    <p id="text">Presiona el botón para comenzar...</p>
+    <button id="startBtn" onclick="startLetter()">✨ Empezar ✨</button>
+</div>
+
+<script>
+const phrases = [
+    "Querida Valeria, 💙",
+    "Desde que llegaste a mi vida, todo tiene más color y más sentido.",
+    "Tu sonrisa ilumina mis días y tu mirada me da paz. 🌸",
+    "Eres quien me inspira a ser mejor cada día. ✨",
+    "Aunque las palabras no bastan para describir lo que siento...",
+    "Quiero que sepas que mi corazón late más fuerte solo por ti. 💕",
+    "Gracias por existir, por tu tiempo, tu cariño y tu amor. 🎀",
+    "Te quiero más de lo que las estrellas quieren al cielo. 💙🌌"
+];
+
+let index = 0;
+let started = false;
+
+function startLetter() {
+    started = true;
+    document.getElementById("startBtn").style.display = "none";
+    document.getElementById("text").textContent = "✨ Toca la pantalla para revelar la carta ✨";
+}
+
+// Cada clic muestra nueva frase
+document.body.addEventListener("click", (e) => {
+    if (!started) return;
+    if (e.target.tagName === "BUTTON") return;
+
+    if (index < phrases.length) {
+        document.getElementById("text").textContent = phrases[index];
+        index++;
+        createExplosion(e.clientX, e.clientY);
+    } else {
+        document.getElementById("text").textContent = "💌 Fin de la carta 💌";
+    }
+});
+
+// Explosión de corazones y moños
+function createExplosion(x, y) {
+    const symbols = ["💙","🎀"];
+    const num = 8;
+    for (let j = 0; j < num; j++) {
+        const el = document.createElement("div");
+        el.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+        el.className = "effect";
+        const angle = (j / num) * (2 * Math.PI);
+        const distance = 80 + Math.random() * 40;
+        const dx = Math.cos(angle) * distance;
+        const dy = Math.sin(angle) * distance;
+        el.style.setProperty("--translate", `translate(${dx}px, ${dy}px)`);
+        el.style.left = x + "px";
+        el.style.top = y + "px";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 900);
+    }
+}
+
+// Corazones y moños flotando
+function floatingSymbols() {
+    const el = document.createElement("div");
+    el.textContent = Math.random() < 0.5 ? "💙" : "🎀";
+    el.className = "floating";
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.fontSize = 15 + Math.random() * 25 + "px";
+    el.style.animationDuration = 8 + Math.random() * 5 + "s";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 13000);
+}
+setInterval(floatingSymbols, 900);
+</script>
+
+</body>
+</html>
